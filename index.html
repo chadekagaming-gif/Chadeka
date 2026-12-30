@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chadeka Gaming PSP</title>
+<meta name="claude:search" content="Un catalogue de jeux PSP homebrew avec recherche. Chaque fiche affiche un titre, un genre et un lien de téléchargement. Le propriétaire du site y publie les jeux.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{--bg:#0b0820;--ink:#f3f0ff;--card:#19133a;--a:#ff3d8b;--b:#35e0ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:radial-gradient(circle at 80% 0,#3a1772,var(--bg) 55%);min-height:100vh;color:var(--ink);font:16px/1.5 'Chakra Petch',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px}
+h1{margin:16px 0 4px;font-size:clamp(2.4rem,11vw,4.5rem);line-height:1;text-transform:uppercase;text-shadow:4px 4px 0 var(--a)}
+h1 span{display:block;color:var(--b);font-size:.5em;text-shadow:none}
+.console{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#05030f;border:2px solid var(--b);border-radius:60px;padding:14px 18px;margin:24px 0;box-shadow:0 0 30px #35e0ff55}
+.console b{color:var(--a);font-size:1.5rem}
+.ecran{flex:1;text-align:center;padding:36px 8px;border-radius:8px;background:linear-gradient(135deg,#3140c4,#ff3d8b);font-weight:700}
+input{width:100%;box-sizing:border-box;padding:13px 16px;margin:8px 0;font:inherit;border:2px solid #5b4a9e;border-radius:12px;background:var(--card);color:inherit}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--b)}
+details{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700;color:var(--b)}
+button{font:inherit;font-weight:700;padding:12px 26px;border:0;border-radius:12px;background:var(--a);color:#14001f;cursor:pointer}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
+article{background:var(--card);border:1px solid #5b4a9e;border-radius:16px;padding:16px;overflow-wrap:anywhere}
+article::before{content:"✕ ○ □ △";display:block;text-align:center;padding:30px 0;margin-bottom:12px;border-radius:10px;background:linear-gradient(135deg,#3140c4,#ff3d8b);font-size:1.4rem}
+h2{margin:0;font-size:1.2rem}
+p{margin:6px 0}
+a{display:inline-block;margin-top:8px;padding:8px 18px;border-radius:10px;background:var(--b);color:#05030f;font-weight:700;text-decoration:none}
+</style></head><body><main>
+<h1>Chadeka <span>Gaming PSP</span></h1>
+<p>Les jeux amateurs PSP, partagés avec l’accord de leurs auteurs.</p>
+<div class="console" aria-hidden="true"><b>✚</b><div class="ecran">PRÊT À JOUER ?</div><b>△○✕□</b></div>
+
+<input id="q" type="search" placeholder="Chercher un jeu ou un genre" aria-label="Chercher un jeu ou un genre">
+<div id="liste"></div>
+</main>
+<script>
+// Ajoute tes jeux ici, un par ligne.
+const jeux=[
+  {titre:'Pocket Jumper (code source, GPL-3.0)',genre:'Plateforme',lien:'https://github.com/user14923929/pocket-jumper'},
+];
+const q=document.getElementById('q'),liste=document.getElementById('liste');
+function el(tag,texte){const e=document.createElement(tag);e.textContent=texte;return e}
+function afficher(){
+  const m=q.value.toLowerCase();
+  const res=jeux.filter(j=>(j.titre+' '+j.genre).toLowerCase().includes(m));
+  liste.replaceChildren(...res.map(j=>{
+    const a=el('article','');
+    a.append(el('h2',j.titre),el('p',j.genre));
+    if(String(j.lien).startsWith('https://')){const l=el('a','Voir le jeu');l.href=j.lien;l.target='_blank';l.rel='noopener';a.append(l)}
+    
+    return a;
+  }));
+  if(!res.length)liste.append(el('p','Aucun jeu à afficher pour le moment.'));
+}
+q.oninput=afficher;afficher();
+</script></body></html>
